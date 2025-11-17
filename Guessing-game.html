@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+    <style>
+         body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100dvw;
+            height: 100dvh;
+        }
+        main{
+            
+            width: 400px;
+        }
+        input{
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <main class="m-auto shadow rounded p-4 mt-5">
+        <h3>Guess a number from 0-9</h3>
+        <div >
+            <input  id="inputText" type="text" >
+            <button onclick="guessNum()" class="bg-success border-0 d-block p-2 mt-2 text-light h6 rounded-1">Guess</button>
+        </div>
+        <h3  id="wrongRightGuess"></h3>
+        
+        <h3 id="compGuessText"></h3>
+    </main>
+</body>
+</html>
+<script>
+    const inputText = document.getElementById('inputText')
+
+
+    function guessNum() {
+        const wrongRightGuess = document.getElementById('wrongRightGuess')
+        const compGuessText= document.getElementById('compGuessText')
+
+        let compGuess = Math.round(Math.random() * 10)
+        
+        
+
+        if (+inputText.value.trim() === compGuess) {
+            wrongRightGuess.innerHTML = 'Correct... You guessed right!'
+            wrongRightGuess.style.color = 'green'
+            compGuessText.innerHTML = `The computer guessed ${compGuess}`
+            console.log("Correct... You guessed right!");
+            
+        } else if (inputText.value.trim() === '') {
+            wrongRightGuess.innerHTML = 'Oops... Input a number!'
+            wrongRightGuess.style.color = 'red'
+            console.log("Oops... You guessed wrong!");
+
+        } else {
+            wrongRightGuess.innerHTML = 'Oops... You guessed wrong!'
+            wrongRightGuess.style.color = 'red'
+            compGuessText.innerHTML = `The computer guessed ${compGuess}`
+            console.log("Oops... You guessed wrong!");
+            
+        }
+        
+    }
+
+</script>
+
+
